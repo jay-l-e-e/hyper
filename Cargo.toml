@@ -1,11 +1,11 @@
 [package]
-name = "hyper"
+name = "hyper-vendit"
 version = "1.6.0"
 description = "A protective and efficient HTTP library for all."
 readme = "README.md"
 homepage = "https://hyper.rs"
-documentation = "https://docs.rs/hyper"
-repository = "https://github.com/hyperium/hyper"
+documentation = "https://docs.rs/hyper-vendit"
+repository = "https://github.com/jay-l-e-e/hyper"
 license = "MIT"
 authors = ["Sean McArthur <sean@seanmonstar.com>"]
 keywords = ["http", "hyper", "hyperium"]
@@ -18,6 +18,9 @@ include = [
   "LICENSE",
   "src/**/*",
 ]
+
+[lib]
+name = "hyper"
 
 [dependencies]
 bytes = "1.2"
