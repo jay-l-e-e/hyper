@@ -1,7 +1,7 @@
 [package]
 name = "hyper-vendit"
 version = "1.6.0"
-description = "A protective and efficient HTTP library for all."
+description = "A protective and efficient HTTP library for all, whose HTTP/1 client writes header names as the caller spells them"
 readme = "README.md"
 homepage = "https://hyper.rs"
 documentation = "https://docs.rs/hyper-vendit"

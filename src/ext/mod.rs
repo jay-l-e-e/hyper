@@ -106,10 +106,16 @@ impl fmt::Debug for Protocol {
 /// })
 /// ```
 ///
+/// An HTTP/1 request sent by a client whose extensions hold a `HeaderCaseMap`
+/// has each value of a header written under the spelling the map holds for it
+/// at the same position. A value without one is written as
+/// [`title_case_headers`] decides.
+///
 /// [`preserve_header_case`]: /client/struct.Client.html#method.preserve_header_case
+/// [`title_case_headers`]: crate::client::conn::http1::Builder::title_case_headers
 #[cfg(all(any(feature = "client", feature = "server"), feature = "http1"))]
-#[derive(Clone, Debug)]
-pub(crate) struct HeaderCaseMap(HeaderMap<Bytes>);
+#[derive(Clone, Debug, Default)]
+pub struct HeaderCaseMap(HeaderMap<Bytes>);
 
 #[cfg(all(any(feature = "client", feature = "server"), feature = "http1"))]
 impl HeaderCaseMap {
@@ -130,18 +136,14 @@ impl HeaderCaseMap {
         self.0.get_all(name).into_iter()
     }
 
-    #[cfg(any(feature = "client", feature = "server"))]
-    pub(crate) fn default() -> Self {
-        Self(Default::default())
-    }
-
     #[cfg(any(test, feature = "ffi"))]
     pub(crate) fn insert(&mut self, name: HeaderName, orig: Bytes) {
         self.0.insert(name, orig);
     }
 
+    /// Appends a spelling of a header name after the spellings it already has.
     #[cfg(any(feature = "client", feature = "server"))]
-    pub(crate) fn append<N>(&mut self, name: N, orig: Bytes)
+    pub fn append<N>(&mut self, name: N, orig: Bytes)
     where
         N: IntoHeaderName,
     {
